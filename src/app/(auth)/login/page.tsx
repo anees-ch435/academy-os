@@ -9,14 +9,14 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Package2 } from "lucide-react"
+import { ClassVerseLogo } from "@/components/logo";
 
 export default function LoginPage() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="text-center">
         <div className="mb-4 flex justify-center">
-          <Package2 className="h-8 w-8 text-primary" />
+          <ClassVerseLogo className="h-8 w-8 text-primary" />
         </div>
         <CardTitle className="text-2xl">Welcome to ClassVerse</CardTitle>
         <CardDescription>

@@ -11,7 +11,7 @@ import {
 import { MainNav } from '@/components/main-nav';
 import { UserNav } from '@/components/user-nav';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { Package2 } from 'lucide-react';
+import { ClassVerseLogo } from '@/components/logo';
 import Link from 'next/link';
 
 export default function AdminLayout({
@@ -25,7 +25,7 @@ export default function AdminLayout({
         <Sidebar collapsible="icon" className="hidden md:flex">
           <SidebarHeader className="p-4">
             <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-lg">
-              <Package2 className="h-6 w-6 text-primary" />
+              <ClassVerseLogo className="h-6 w-6 text-primary" />
               <span className="group-data-[collapsible=icon]:hidden">ClassVerse</span>
             </Link>
           </SidebarHeader>
