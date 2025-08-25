@@ -34,19 +34,41 @@ import { Textarea } from "@/components/ui/textarea";
 
 // Mock data for initial display
 const mockClasses = [
-  { id: "1", name: "Beginner Soccer", coach: "John Doe", status: "Active", price: 50, maxStudents: 15, students: 10 },
-  { id: "2", name: "Advanced Swimming", coach: "Jane Smith", status: "Active", price: 70, maxStudents: 10, students: 10 },
-  { id: "3", name: "Tots Tennis", coach: "Emily White", status: "Draft", price: 40, maxStudents: 8, students: 0 },
-  { id: "4", name: "Intermediate Gymnastics", coach: "Michael Brown", status: "Archived", price: 60, maxStudents: 12, students: 12 },
+  { id: "1", name: "Beginner Soccer", coach: "John Doe", status: "Active", price: 50, maxStudents: 15, students: 10, description: "Learn the basics of soccer." },
+  { id: "2", name: "Advanced Swimming", coach: "Jane Smith", status: "Active", price: 70, maxStudents: 10, students: 10, description: "Perfect your swimming strokes." },
+  { id: "3", name: "Tots Tennis", coach: "Emily White", status: "Draft", price: 40, maxStudents: 8, students: 0, description: "A fun introduction to tennis for toddlers." },
+  { id: "4", name: "Intermediate Gymnastics", coach: "Michael Brown", status: "Archived", price: 60, maxStudents: 12, students: 12, description: "Build on your gymnastics skills." },
 ];
 
 export default function ClassesPage() {
-  const [open, setOpen] = React.useState(false);
+  const [createOpen, setCreateOpen] = React.useState(false);
+  const [editOpen, setEditOpen] = React.useState(false);
   const [classes, setClasses] = React.useState(mockClasses);
+  const [selectedClass, setSelectedClass] = React.useState<any>(null);
 
   const handleDelete = (id: string) => {
     setClasses(classes.filter(c => c.id !== id));
   };
+  
+  const handleEditOpen = (cls: any) => {
+    setSelectedClass(cls);
+    setEditOpen(true);
+  }
+  
+  const handleEditSave = () => {
+    if (selectedClass) {
+      setClasses(classes.map(c => c.id === selectedClass.id ? selectedClass : c));
+    }
+    setEditOpen(false);
+    setSelectedClass(null);
+  }
+  
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (selectedClass) {
+      setSelectedClass({ ...selectedClass, [e.target.id]: e.target.value });
+    }
+  }
+
 
   return (
     <>
@@ -58,7 +80,7 @@ export default function ClassesPage() {
               Manage class templates and scheduled sessions.
             </CardDescription>
           </div>
-          <Dialog open={open} onOpenChange={setOpen}>
+          <Dialog open={createOpen} onOpenChange={setCreateOpen}>
             <DialogTrigger asChild>
               <Button>
                 <PlusCircle className="mr-2 h-4 w-4" />
@@ -105,7 +127,7 @@ export default function ClassesPage() {
                 </div>
               </div>
               <DialogFooter>
-                <Button type="submit" onClick={() => setOpen(false)}>Create Class</Button>
+                <Button type="submit" onClick={() => setCreateOpen(false)}>Create Class</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -149,7 +171,7 @@ export default function ClassesPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleEditOpen(cls)}>Edit</DropdownMenuItem>
                         <DropdownMenuItem onClick={() => handleDelete(cls.id)}>Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -160,6 +182,55 @@ export default function ClassesPage() {
           </Table>
         </CardContent>
       </Card>
+      
+      <Dialog open={editOpen} onOpenChange={setEditOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Edit Class</DialogTitle>
+            <DialogDescription>
+              Make changes to the class details below.
+            </DialogDescription>
+          </DialogHeader>
+          {selectedClass && (
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="name" className="text-right">
+                  Name
+                </Label>
+                <Input id="name" value={selectedClass.name} onChange={handleInputChange} className="col-span-3" />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="description" className="text-right">
+                  Description
+                </Label>
+                <Textarea id="description" value={selectedClass.description} onChange={handleInputChange} className="col-span-3" />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="coach" className="text-right">
+                  Coach
+                </Label>
+                <Input id="coach" value={selectedClass.coach} onChange={handleInputChange} className="col-span-3" />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="price" className="text-right">
+                  Price ($)
+                </Label>
+                <Input id="price" type="number" value={selectedClass.price} onChange={handleInputChange} className="col-span-3" />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="maxStudents" className="text-right">
+                  Max Students
+                </Label>
+                <Input id="maxStudents" type="number" value={selectedClass.maxStudents} onChange={handleInputChange} className="col-span-3" />
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditOpen(false)}>Cancel</Button>
+            <Button type="submit" onClick={handleEditSave}>Save Changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
