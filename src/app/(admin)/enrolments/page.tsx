@@ -34,13 +34,16 @@ const mockEnrolments = [
   { id: "7", studentName: "Isabella Garcia", studentEmail: "isabella@example.com", className: "Advanced Swimming", enrolmentDate: "2024-07-10", status: "Confirmed" },
 ];
 
+const allStatuses = ["Confirmed", "Waitlisted", "Pending", "Cancelled"];
+
 export default function EnrolmentsPage() {
   const [enrolments, setEnrolments] = React.useState(mockEnrolments);
   const [selectedRows, setSelectedRows] = React.useState<string[]>([]);
+  const [statusFilters, setStatusFilters] = React.useState<string[]>(allStatuses);
 
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
-      setSelectedRows(enrolments.map(e => e.id));
+      setSelectedRows(filteredEnrolments.map(e => e.id));
     } else {
       setSelectedRows([]);
     }
@@ -53,15 +56,37 @@ export default function EnrolmentsPage() {
       setSelectedRows(selectedRows.filter(rowId => rowId !== id));
     }
   };
+  
+  const handleFilterChange = (status: string, checked: boolean) => {
+    if (checked) {
+      setStatusFilters([...statusFilters, status]);
+    } else {
+      setStatusFilters(statusFilters.filter(s => s !== status));
+    }
+  };
 
   const updateStatus = (id: string, status: string) => {
     setEnrolments(enrolments.map(e => e.id === id ? { ...e, status } : e));
+    // Also update mock data source if we want filters to work after update
+    const mockIndex = mockEnrolments.findIndex(e => e.id === id);
+    if(mockIndex > -1) {
+      mockEnrolments[mockIndex].status = status;
+    }
   };
   
   const bulkUpdateStatus = (status: string) => {
     setEnrolments(enrolments.map(e => selectedRows.includes(e.id) ? { ...e, status } : e));
+    // Also update mock data source if we want filters to work after update
+    selectedRows.forEach(id => {
+      const mockIndex = mockEnrolments.findIndex(e => e.id === id);
+      if(mockIndex > -1) {
+        mockEnrolments[mockIndex].status = status;
+      }
+    });
     setSelectedRows([]);
   }
+  
+  const filteredEnrolments = mockEnrolments.filter(enrolment => statusFilters.includes(enrolment.status));
 
   return (
     <Card>
@@ -83,10 +108,15 @@ export default function EnrolmentsPage() {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuCheckboxItem checked>Confirmed</DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem>Waitlisted</DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem>Pending</DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem>Cancelled</DropdownMenuCheckboxItem>
+              {allStatuses.map(status => (
+                <DropdownMenuCheckboxItem
+                  key={status}
+                  checked={statusFilters.includes(status)}
+                  onCheckedChange={(checked) => handleFilterChange(status, !!checked)}
+                >
+                  {status}
+                </DropdownMenuCheckboxItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
           <DropdownMenu>
@@ -108,7 +138,7 @@ export default function EnrolmentsPage() {
               <TableHead className="w-[40px]">
                 <Checkbox
                   onCheckedChange={handleSelectAll}
-                  checked={selectedRows.length > 0 && selectedRows.length === enrolments.length}
+                  checked={selectedRows.length > 0 && selectedRows.length === filteredEnrolments.length}
                   aria-label="Select all"
                 />
               </TableHead>
@@ -120,7 +150,7 @@ export default function EnrolmentsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {enrolments.map((enrolment) => (
+            {filteredEnrolments.map((enrolment) => (
               <TableRow key={enrolment.id} data-state={selectedRows.includes(enrolment.id) ? "selected" : ""}>
                  <TableCell>
                   <Checkbox
