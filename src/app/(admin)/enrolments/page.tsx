@@ -90,17 +90,17 @@ export default function EnrolmentsPage() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <CardTitle>Enrolments</CardTitle>
           <CardDescription>
             Manage student enrolments and waitlists.
           </CardDescription>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full md:w-auto">
            <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline">
+              <Button variant="outline" className="w-full md:w-auto">
                 <ListFilter className="mr-2 h-4 w-4" />
                 Filter
               </Button>
@@ -121,7 +121,7 @@ export default function EnrolmentsPage() {
           </DropdownMenu>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button disabled={selectedRows.length === 0}>Bulk Actions</Button>
+              <Button disabled={selectedRows.length === 0} className="w-full md:w-auto">Bulk Actions</Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={() => bulkUpdateStatus('Confirmed')}>Confirm Selected</DropdownMenuItem>
@@ -137,14 +137,14 @@ export default function EnrolmentsPage() {
             <TableRow>
               <TableHead className="w-[40px]">
                 <Checkbox
-                  onCheckedChange={handleSelectAll}
+                  onCheckedChange={(checked) => handleSelectAll(!!checked)}
                   checked={selectedRows.length > 0 && selectedRows.length === filteredEnrolments.length}
                   aria-label="Select all"
                 />
               </TableHead>
               <TableHead>Student</TableHead>
-              <TableHead>Class</TableHead>
-              <TableHead>Enrolment Date</TableHead>
+              <TableHead className="hidden md:table-cell">Class</TableHead>
+              <TableHead className="hidden sm:table-cell">Enrolment Date</TableHead>
               <TableHead>Status</TableHead>
               <TableHead><span className="sr-only">Actions</span></TableHead>
             </TableRow>
@@ -161,10 +161,10 @@ export default function EnrolmentsPage() {
                 </TableCell>
                 <TableCell>
                   <div className="font-medium">{enrolment.studentName}</div>
-                  <div className="text-sm text-muted-foreground">{enrolment.studentEmail}</div>
+                  <div className="text-sm text-muted-foreground hidden sm:block">{enrolment.studentEmail}</div>
                 </TableCell>
-                <TableCell>{enrolment.className}</TableCell>
-                <TableCell>{enrolment.enrolmentDate}</TableCell>
+                <TableCell className="hidden md:table-cell">{enrolment.className}</TableCell>
+                <TableCell className="hidden sm:table-cell">{enrolment.enrolmentDate}</TableCell>
                 <TableCell>
                    <Badge variant={
                         enrolment.status === 'Confirmed' ? 'default' : 

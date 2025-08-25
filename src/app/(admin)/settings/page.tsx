@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,7 +23,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Settings</h1>
         <p className="text-muted-foreground">
           Manage your account and academy settings.
         </p>
@@ -67,9 +67,9 @@ export default function SettingsPage() {
                 <Input id="newPassword" type="password" />
               </div>
             </CardContent>
-            <CardContent>
+            <CardFooter>
                <Button>Update Profile</Button>
-            </CardContent>
+            </CardFooter>
           </Card>
         </TabsContent>
         <TabsContent value="academy">
@@ -98,9 +98,9 @@ export default function SettingsPage() {
                 <Textarea id="academyAddress" value={academyAddress} onChange={(e) => setAcademyAddress(e.target.value)} />
               </div>
             </CardContent>
-             <CardContent>
+             <CardFooter>
                <Button>Update Academy Settings</Button>
-            </CardContent>
+            </CardFooter>
           </Card>
         </TabsContent>
       </Tabs>

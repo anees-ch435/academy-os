@@ -105,7 +105,7 @@ export default function StudentsPage() {
   return (
     <>
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <CardTitle>Students & Families</CardTitle>
             <CardDescription>
@@ -114,7 +114,7 @@ export default function StudentsPage() {
           </div>
           <Dialog open={createOpen} onOpenChange={setCreateOpen}>
             <DialogTrigger asChild>
-              <Button>
+              <Button className="w-full md:w-auto">
                 <PlusCircle className="mr-2 h-4 w-4" />
                 Add Student
               </Button>
@@ -164,8 +164,8 @@ export default function StudentsPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Student</TableHead>
-                <TableHead>Guardian</TableHead>
-                <TableHead>Contact</TableHead>
+                <TableHead className="hidden sm:table-cell">Guardian</TableHead>
+                <TableHead className="hidden md:table-cell">Contact</TableHead>
                 <TableHead><span className="sr-only">Actions</span></TableHead>
               </TableRow>
             </TableHeader>
@@ -181,8 +181,8 @@ export default function StudentsPage() {
                       <div className="font-medium">{student.studentName}</div>
                     </div>
                   </TableCell>
-                  <TableCell>{student.guardianName}</TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">{student.guardianName}</TableCell>
+                  <TableCell className="hidden md:table-cell">
                     <div className="text-sm">{student.email}</div>
                     <div className="text-xs text-muted-foreground">{student.phone}</div>
                   </TableCell>

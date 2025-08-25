@@ -73,7 +73,7 @@ export default function ClassesPage() {
   return (
     <>
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <CardTitle>Classes</CardTitle>
             <CardDescription>
@@ -82,7 +82,7 @@ export default function ClassesPage() {
           </div>
           <Dialog open={createOpen} onOpenChange={setCreateOpen}>
             <DialogTrigger asChild>
-              <Button>
+              <Button className="w-full md:w-auto">
                 <PlusCircle className="mr-2 h-4 w-4" />
                 Create Class
               </Button>
@@ -137,10 +137,10 @@ export default function ClassesPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
-                <TableHead>Coach</TableHead>
+                <TableHead className="hidden md:table-cell">Coach</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Enrolled</TableHead>
+                <TableHead className="hidden sm:table-cell">Price</TableHead>
+                <TableHead className="hidden sm:table-cell">Enrolled</TableHead>
                 <TableHead><span className="sr-only">Actions</span></TableHead>
               </TableRow>
             </TableHeader>
@@ -148,7 +148,7 @@ export default function ClassesPage() {
               {classes.map((cls) => (
                 <TableRow key={cls.id}>
                   <TableCell className="font-medium">{cls.name}</TableCell>
-                  <TableCell>{cls.coach}</TableCell>
+                  <TableCell className="hidden md:table-cell">{cls.coach}</TableCell>
                   <TableCell>
                     <Badge variant={
                       cls.status === 'Active' ? 'default' :
@@ -160,8 +160,8 @@ export default function ClassesPage() {
                       {cls.status}
                     </Badge>
                   </TableCell>
-                  <TableCell>${cls.price.toFixed(2)}</TableCell>
-                  <TableCell>{cls.students} / {cls.maxStudents}</TableCell>
+                  <TableCell className="hidden sm:table-cell">${cls.price.toFixed(2)}</TableCell>
+                  <TableCell className="hidden sm:table-cell">{cls.students} / {cls.maxStudents}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>

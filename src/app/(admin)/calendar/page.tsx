@@ -36,6 +36,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from '@/lib/utils';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface CalendarEvent {
   id: number;
@@ -55,6 +56,7 @@ const mockEvents: CalendarEvent[] = [
 
 
 export default function CalendarPage() {
+  const isMobile = useIsMobile();
   const today = startOfToday();
   const [events, setEvents] = useState(mockEvents);
   const [currentMonth, setCurrentMonth] = useState(format(today, 'MMM-yyyy'));
@@ -114,32 +116,34 @@ export default function CalendarPage() {
     <>
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-              <div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex-1">
                 <CardTitle>Calendar</CardTitle>
                 <CardDescription>View and manage class sessions.</CardDescription>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
+                <div className="flex items-center gap-2 w-full sm:w-auto">
                    <Button variant="outline" size="icon" onClick={previousMonth}>
                       <ChevronLeft className="h-4 w-4" />
                   </Button>
-                  <h2 className="font-semibold text-lg w-32 text-center">
-                      {format(firstDayCurrentMonth, 'MMMM yyyy')}
+                  <h2 className="font-semibold text-lg w-full sm:w-32 text-center">
+                      {format(firstDayCurrentMonth, isMobile ? 'MMM yyyy' : 'MMMM yyyy')}
                   </h2>
                   <Button variant="outline" size="icon" onClick={nextMonth}>
                       <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
-                <Button onClick={() => setCurrentMonth(format(today, 'MMM-yyyy'))}>Today</Button>
-                <Button onClick={() => handleDayClick(new Date())}><PlusCircle className="mr-2 h-4 w-4" /> Add Session</Button>
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <Button onClick={() => setCurrentMonth(format(today, 'MMM-yyyy'))} className="flex-1 sm:flex-initial">Today</Button>
+                  <Button onClick={() => handleDayClick(new Date())} className="flex-1 sm:flex-initial"><PlusCircle className="mr-2 h-4 w-4" /> Add Session</Button>
+                </div>
               </div>
           </div>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-7 text-xs font-semibold text-center text-muted-foreground border-b">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
-              <div key={day} className="py-2">{day}</div>
+              <div key={day} className="py-2">{isMobile ? day.charAt(0) : day}</div>
             ))}
           </div>
           <div className="grid grid-cols-7 grid-rows-5">
@@ -149,24 +153,24 @@ export default function CalendarPage() {
                 onClick={() => handleDayClick(day)}
                 className={cn(
                   dayIdx === 0 && colStartClasses[getDay(day)],
-                  'p-2 border border-transparent hover:border-primary/50 cursor-pointer h-32 flex flex-col',
+                  'p-1 sm:p-2 border border-transparent hover:border-primary/50 cursor-pointer h-24 sm:h-32 flex flex-col',
                   isSameMonth(day, firstDayCurrentMonth) ? '' : 'bg-muted/50',
                 )}
               >
                 <time
                   dateTime={format(day, 'yyyy-MM-dd')}
                   className={cn(
-                    'ml-auto text-sm',
-                    isToday(day) && 'text-white bg-primary rounded-full w-8 h-8 flex items-center justify-center font-semibold'
+                    'ml-auto text-xs sm:text-sm',
+                    isToday(day) && 'text-white bg-primary rounded-full w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center font-semibold'
                   )}
                 >
                   {format(day, 'd')}
                 </time>
-                <div className="mt-1 space-y-1 overflow-y-auto -mx-2 px-2">
+                <div className="mt-1 space-y-1 overflow-y-auto -mx-1 sm:-mx-2 px-1 sm:px-2 text-xs">
                   {eventsForDay(day).map(event => (
-                     <div key={event.id} className="bg-primary/20 p-1 rounded-md text-xs text-primary-foreground">
+                     <div key={event.id} className="bg-primary/20 p-1 rounded-md text-primary-foreground">
                        <p className="font-semibold truncate">{event.name}</p>
-                       <p>{format(event.start, 'h:mm a')}</p>
+                       <p className="hidden sm:block">{format(event.start, 'h:mm a')}</p>
                      </div>
                   ))}
                 </div>

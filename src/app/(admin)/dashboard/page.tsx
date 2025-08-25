@@ -50,7 +50,7 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((kpi) => (
           <Card key={kpi.title}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -64,8 +64,8 @@ export default function DashboardPage() {
           </Card>
         ))}
       </div>
-      <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
+      <div className="grid gap-8 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center">
             <div className="grid gap-2">
               <CardTitle>Recent Enrolments</CardTitle>
@@ -85,8 +85,8 @@ export default function DashboardPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Student</TableHead>
-                  <TableHead>Class</TableHead>
-                  <TableHead>Date</TableHead>
+                  <TableHead className="hidden sm:table-cell">Class</TableHead>
+                  <TableHead className="hidden md:table-cell">Date</TableHead>
                   <TableHead>Status</TableHead>
                 </TableRow>
               </TableHeader>
@@ -96,8 +96,8 @@ export default function DashboardPage() {
                     <TableCell>
                       <div className="font-medium">{enrolment.name}</div>
                     </TableCell>
-                    <TableCell>{enrolment.class}</TableCell>
-                    <TableCell>{enrolment.date}</TableCell>
+                    <TableCell className="hidden sm:table-cell">{enrolment.class}</TableCell>
+                    <TableCell className="hidden md:table-cell">{enrolment.date}</TableCell>
                     <TableCell>
                       <Badge variant={
                         enrolment.status === 'Confirmed' ? 'default' : 
