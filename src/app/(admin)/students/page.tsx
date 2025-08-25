@@ -49,6 +49,12 @@ export default function StudentsPage() {
   const [editOpen, setEditOpen] = React.useState(false);
   const [selectedStudent, setSelectedStudent] = React.useState<any>(null);
 
+  // State for new student form
+  const [newStudentName, setNewStudentName] = React.useState("");
+  const [newGuardianName, setNewGuardianName] = React.useState("");
+  const [newEmail, setNewEmail] = React.useState("");
+  const [newPhone, setNewPhone] = React.useState("");
+
   const handleDelete = (id: string) => {
     setStudents(students.filter(s => s.id !== id));
   };
@@ -71,6 +77,29 @@ export default function StudentsPage() {
       setSelectedStudent({ ...selectedStudent, [e.target.id]: e.target.value });
     }
   }
+
+  const handleCreateStudent = () => {
+    if (!newStudentName || !newGuardianName || !newEmail || !newPhone) {
+      // Basic validation
+      alert("Please fill out all fields.");
+      return;
+    }
+    const newStudent = {
+      id: (students.length + 1).toString(),
+      studentName: newStudentName,
+      guardianName: newGuardianName,
+      email: newEmail,
+      phone: newPhone,
+      avatar: `https://placehold.co/40x40.png`
+    };
+    setStudents([...students, newStudent]);
+    setCreateOpen(false);
+    // Reset form fields
+    setNewStudentName("");
+    setNewGuardianName("");
+    setNewEmail("");
+    setNewPhone("");
+  };
 
 
   return (
@@ -102,29 +131,30 @@ export default function StudentsPage() {
                   <Label htmlFor="studentName" className="text-right">
                     Student Name
                   </Label>
-                  <Input id="studentName" placeholder="e.g. Olivia Martin" className="col-span-3" />
+                  <Input id="studentName" placeholder="e.g. Olivia Martin" className="col-span-3" value={newStudentName} onChange={(e) => setNewStudentName(e.target.value)} />
                 </div>
                  <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="guardianName" className="text-right">
                     Guardian Name
                   </Label>
-                  <Input id="guardianName" placeholder="e.g. Sophia Martin" className="col-span-3" />
+                  <Input id="guardianName" placeholder="e.g. Sophia Martin" className="col-span-3" value={newGuardianName} onChange={(e) => setNewGuardianName(e.target.value)} />
                 </div>
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="email" className="text-right">
                     Email
                   </Label>
-                  <Input id="email" type="email" placeholder="e.g. sophia.m@example.com" className="col-span-3" />
+                  <Input id="email" type="email" placeholder="e.g. sophia.m@example.com" className="col-span-3" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} />
                 </div>
                  <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="phone" className="text-right">
                     Phone
                   </Label>
-                  <Input id="phone" type="tel" placeholder="e.g. 555-0101" className="col-span-3" />
+                  <Input id="phone" type="tel" placeholder="e.g. 555-0101" className="col-span-3" value={newPhone} onChange={(e) => setNewPhone(e.target.value)} />
                 </div>
               </div>
               <DialogFooter>
-                <Button type="submit" onClick={() => setCreateOpen(false)}>Add Student</Button>
+                <Button variant="outline" onClick={() => setCreateOpen(false)}>Cancel</Button>
+                <Button type="submit" onClick={handleCreateStudent}>Add Student</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
