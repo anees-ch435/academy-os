@@ -18,7 +18,7 @@ export default function LoginPage() {
         <div className="mb-4 flex justify-center">
           <Package2 className="h-8 w-8 text-primary" />
         </div>
-        <CardTitle className="text-2xl">Welcome to AcademyOS</CardTitle>
+        <CardTitle className="text-2xl">Welcome to ClassVerse</CardTitle>
         <CardDescription>
           Enter your email below to log in to your account.
         </CardDescription>

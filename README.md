@@ -1,6 +1,6 @@
-# AcademyOS
+# ClassVerse
 
-This is a Next.js project for AcademyOS, a secure, production-ready Admin Panel for a multi-academy class booking system.
+This is a Next.js project for ClassVerse, a secure, production-ready Admin Panel for a multi-academy class booking system.
 
 ## Getting Started
 

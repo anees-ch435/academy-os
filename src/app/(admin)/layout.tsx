@@ -26,7 +26,7 @@ export default function AdminLayout({
           <SidebarHeader className="p-4">
             <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-lg">
               <Package2 className="h-6 w-6 text-primary" />
-              <span className="group-data-[collapsible=icon]:hidden">AcademyOS</span>
+              <span className="group-data-[collapsible=icon]:hidden">ClassVerse</span>
             </Link>
           </SidebarHeader>
           <SidebarContent className="p-2">

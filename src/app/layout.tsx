@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'AcademyOS',
+  title: 'ClassVerse',
   description: 'Admin Panel for a multi-academy class booking system.',
 };
 
